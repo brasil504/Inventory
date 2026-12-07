@@ -1,1 +1,906 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kawi House | Inventory Management System</title>
+
+<style>
+:root {
+    --navy: #10243a;
+    --navy2: #183650;
+    --gold: #c7a45b;
+    --bg: #f5f7fa;
+    --white: #fff;
+    --ink: #243447;
+    --muted: #788696;
+    --line: #e7ebf0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 258px;
+    background: var(--navy);
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 10px 30px;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.brand-sub {
+    color: #b7c4d0;
+    font-size: 10px;
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+.nav-label {
+    color: #8fa1b3;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 10px 12px;
+}
+
+.nav {
+    display: grid;
+    gap: 6px;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #c4cfda;
+    text-decoration: none;
+    padding: 12px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #203b55;
+    color: white;
+}
+
+.nav a.active {
+    box-shadow: inset 3px 0 var(--gold);
+}
+
+.nav-icon {
+    width: 19px;
+    color: var(--gold);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #2a4158;
+    padding: 18px 10px 0;
+    color: #c3cfda;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.sidebar-bottom strong {
+    display: block;
+    color: white;
+}
+
+/* MAIN CONTENT */
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 76px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 34px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.breadcrumb strong {
+    color: var(--ink);
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.date {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 1px solid var(--line);
+    padding-left: 18px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #f4ecd9;
+    color: #765b25;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.profile-name {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.profile-role {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.content {
+    padding: 32px 34px 42px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* PAGE HEADING */
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: #9b7a37;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.7px;
+    margin-bottom: 9px;
+}
+
+h1 {
+    color: var(--navy);
+    font-size: 30px;
+}
+
+.welcome {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.primary-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: var(--navy);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: var(--navy2);
+}
+
+.demo-note {
+    display: inline-block;
+    background: #fff8e8;
+    color: #876b32;
+    border: 1px solid #f0e2bf;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 19px;
+    box-shadow: 0 8px 28px rgba(16,36,58,.06);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.stat-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #eef2f6;
+    color: var(--navy);
+}
+
+.stat-value {
+    color: var(--navy);
+    font-size: 27px;
+    font-weight: bold;
+    margin-top: 13px;
+}
+
+.stat-note {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.alert {
+    color: #c34d4d;
+}
+
+/* DASHBOARD PANELS */
+.grid-main {
+    display: grid;
+    grid-template-columns: 1.65fr .9fr;
+    gap: 18px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(16,36,58,.06);
+    overflow: hidden;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-title {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.panel-sub {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.view-link {
+    color: #9b7a37;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+}
+
+th {
+    text-align: left;
+    color: #8a96a4;
+    background: #fbfcfd;
+    font-size: 9px;
+    padding: 12px 20px;
+}
+
+td {
+    padding: 14px 20px;
+    border-top: 1px solid #eff2f5;
+    font-size: 11px;
+    color: #526173;
+}
+
+td strong {
+    color: var(--ink);
+}
+
+.status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.received {
+    color: #23845b;
+    background: #e9f5ef;
+}
+
+.issued {
+    color: #8a6928;
+    background: #f8f1df;
+}
+
+/* LOW STOCK */
+.low-list {
+    padding: 4px 20px 12px;
+}
+
+.low-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #eff2f5;
+}
+
+.low-item:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.item-code {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.qty {
+    color: #c34d4d;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* QUICK ACTIONS */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.action-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.action-card:hover {
+    border-color: var(--gold);
+}
+
+.action-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    background: #f4ecd9;
+    color: #8b6a2b;
+    display: grid;
+    place-items: center;
+}
+
+.action-title {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.action-desc {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.footer {
+    text-align: center;
+    color: #9aa5b1;
+    font-size: 10px;
+    padding: 28px 0 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+.menu-btn {
+    display: none;
+}
+
+@media(max-width:1050px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-main {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        position: fixed;
+        z-index: 10;
+        inset: 0 auto 0 0;
+        transform: translateX(-100%);
+        transition: transform .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .menu-btn {
+        display: block;
+        border: none;
+        background: none;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    .topbar {
+        padding: 0 17px;
+        height: 66px;
+    }
+
+    .date {
+        display: none;
+    }
+
+    .content {
+        padding: 25px 16px 32px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-value {
+        font-size: 23px;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-role {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-mark">KH</div>
+        <div>
+            <div class="brand-name">KAWI HOUSE</div>
+            <div class="brand-sub">MINISTRY OF ENERGY</div>
+        </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <nav class="nav">
+        <a class="active" href="index.html">▦ Dashboard</a>
+        <a href="pages/items.html">▣ Inventory Items</a>
+        <a href="pages/categories.html">▤ Categories</a>
+        <a href="pages/transactions.html">⇄ Stock Transactions</a>
+        <a href="pages/suppliers.html">▱ Suppliers</a>
+        <a href="pages/reports.html">▥ Reports</a>
+    </nav>
+
+    <div class="nav-label" style="margin-top:22px">SYSTEM</div>
+
+    <nav class="nav">
+        <a href="pages/users.html">♙ User Management</a>
+        <a href="pages/settings.html">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <strong>Kawi House</strong>
+        Inventory Management System<br>
+        Ministry of Energy
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<header class="topbar">
+
+    <div>
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <span class="breadcrumb">
+            Kawi House / <strong>Dashboard</strong>
+        </span>
+    </div>
+
+    <div class="top-right">
+
+        <div class="date" id="todayDate"></div>
+
+        <div class="profile">
+            <div class="avatar">BW</div>
+            <div>
+                <div class="profile-name">System Administrator</div>
+                <div class="profile-role">Inventory Management</div>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
+<section class="content">
+
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
+
+        <div>
+            <div class="eyebrow">INVENTORY OVERVIEW</div>
+            <h1>Dashboard</h1>
+
+            <p class="welcome">
+                Welcome to the Kawi House Inventory Management System.
+            </p>
+
+            <div class="demo-note">
+                Preview data only — database connection will be added later.
+            </div>
+        </div>
+
+        <button class="primary-btn"
+            onclick="alert('The Add Item form will be developed in the Inventory Items section.')">
+            + Add New Item
+        </button>
+
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats">
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <div class="stat-label">Total Items</div>
+                <div class="stat-icon">▣</div>
+            </div>
+            <div class="stat-value">248</div>
+            <div class="stat-note">Items registered in the system</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <div class="stat-label">Available Stock</div>
+                <div class="stat-icon">▤</div>
+            </div>
+            <div class="stat-value">1,486</div>
+            <div class="stat-note">Total units currently in stock</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <div class="stat-label">Low Stock Items</div>
+                <div class="stat-icon">!</div>
+            </div>
+            <div class="stat-value">08</div>
+            <div class="stat-note alert">Items requiring attention</div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-top">
+                <div class="stat-label">Registered Suppliers</div>
+                <div class="stat-icon">♧</div>
+            </div>
+            <div class="stat-value">16</div>
+            <div class="stat-note">Suppliers recorded</div>
+        </article>
+
+    </div>
+
+    <!-- TRANSACTIONS AND LOW STOCK -->
+    <div class="grid-main">
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <div>
+                    <div class="panel-title">Recent Stock Transactions</div>
+                    <div class="panel-sub">Latest inventory movements</div>
+                </div>
+
+                <a class="view-link" href="pages/transactions.html">
+                    View all →
+                </a>
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Item</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>TRX-0018</td>
+                            <td><strong>A4 Printing Paper</strong></td>
+                            <td><span class="status received">Received</span></td>
+                            <td>+50</td>
+                            <td>07 Dec 2026</td>
+                        </tr>
+
+                        <tr>
+                            <td>TRX-0017</td>
+                            <td><strong>Printer Toner</strong></td>
+                            <td><span class="status issued">Issued</span></td>
+                            <td>-4</td>
+                            <td>06 Dec 2026</td>
+                        </tr>
+
+                        <tr>
+                            <td>TRX-0016</td>
+                            <td><strong>Desktop Keyboard</strong></td>
+                            <td><span class="status received">Received</span></td>
+                            <td>+10</td>
+                            <td>05 Dec 2026</td>
+                        </tr>
+
+                        <tr>
+                            <td>TRX-0015</td>
+                            <td><strong>Office Files</strong></td>
+                            <td><span class="status issued">Issued</span></td>
+                            <td>-12</td>
+                            <td>04 Dec 2026</td>
+                        </tr>
+
+                        <tr>
+                            <td>TRX-0014</td>
+                            <td><strong>Network Cable</strong></td>
+                            <td><span class="status received">Received</span></td>
+                            <td>+25</td>
+                            <td>03 Dec 2026</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- LOW STOCK ALERTS -->
+        <section class="panel">
+
+            <div class="panel-head">
+
+                <div>
+                    <div class="panel-title">Low Stock Alerts</div>
+                    <div class="panel-sub">Items below their reorder level</div>
+                </div>
+
+                <a class="view-link" href="pages/items.html">
+                    View items →
+                </a>
+
+            </div>
+
+            <div class="low-list">
+
+                <div class="low-item">
+                    <div>
+                        <div class="item-name">Printer Toner</div>
+                        <div class="item-code">ITM-0042 · ICT Supplies</div>
+                    </div>
+                    <div class="qty">2 left</div>
+                </div>
+
+                <div class="low-item">
+                    <div>
+                        <div class="item-name">A4 Envelopes</div>
+                        <div class="item-code">ITM-0081 · Stationery</div>
+                    </div>
+                    <div class="qty">5 left</div>
+                </div>
+
+                <div class="low-item">
+                    <div>
+                        <div class="item-name">Whiteboard Markers</div>
+                        <div class="item-code">ITM-0106 · Stationery</div>
+                    </div>
+                    <div class="qty">3 left</div>
+                </div>
+
+                <div class="low-item">
+                    <div>
+                        <div class="item-name">Ethernet Connectors</div>
+                        <div class="item-code">ITM-0144 · ICT Supplies</div>
+                    </div>
+                    <div class="qty">4 left</div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+
+        <a class="action-card" href="pages/items.html">
+            <div class="action-icon">+</div>
+            <div>
+                <div class="action-title">Add Inventory Item</div>
+                <div class="action-desc">Register a new item</div>
+            </div>
+        </a>
+
+        <a class="action-card" href="pages/transactions.html">
+            <div class="action-icon">⇄</div>
+            <div>
+                <div class="action-title">Record Transaction</div>
+                <div class="action-desc">Receive or issue stock</div>
+            </div>
+        </a>
+
+        <a class="action-card" href="pages/reports.html">
+            <div class="action-icon">▥</div>
+            <div>
+                <div class="action-title">View Reports</div>
+                <div class="action-desc">Review inventory records</div>
+            </div>
+        </a>
+
+    </div>
+
+    <div class="footer">
+        Kawi House · Ministry of Energy · Inventory Management System
+    </div>
+
+</section>
+</main>
+</div>
+
+<script>
+
+// Display current date
+document.getElementById("todayDate").textContent =
+    new Intl.DateTimeFormat("en-KE", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    }).format(new Date());
+
+// Mobile sidebar menu
+const sidebar = document.getElementById("sidebar");
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+});
+
+document.addEventListener("click", (event) => {
+    if (
+        window.innerWidth <= 700 &&
+        sidebar.classList.contains("open") &&
+        !sidebar.contains(event.target) &&
+        !document.getElementById("menuBtn").contains(event.target)
+    ) {
+        sidebar.classList.remove("open");
+    }
+});
+
+</script>
+
+</body>
+</html>
+
